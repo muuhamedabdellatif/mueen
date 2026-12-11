@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self' data:;" />
+  <title>مُعين — وكيل محلي</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">م</span>
+      <div class="brand-text">
+        <strong>مُعين</strong>
+        <span class="sub" id="modelChip">—</span>
+      </div>
+    </div>
+    <div class="workspace" id="workspaceChip" title="مجلد العمل">
+      <span class="ws-label">مجلد العمل:</span>
+      <span class="ws-path" id="workspacePath">مش متحدد</span>
+    </div>
+    <div class="actions">
+      <button id="undoBtn" class="btn ghost" title="تراجع عن آخر تعديل ملف">↩ تراجع</button>
+      <button id="newChatBtn" class="btn ghost" title="جلسة جديدة">+ جلسة</button>
+      <button id="settingsBtn" class="btn ghost" title="الإعدادات">⚙ إعدادات</button>
+    </div>
+  </header>
+
+  <main id="chat" class="chat">
+    <div class="empty" id="emptyState">
+      <h2>أهلاً 👋</h2>
+      <p>اكتب طلبك بالعربي. الوكيل بيقرأ ويكتب ملفات ويشغّل أوامر <b>بعد موافقتك</b>، وجوه مجلد العمل بس.</p>
+      <p class="hint">جرّب: «اعرض محتويات المجلد» أو «اقرأ ملف package.json ولخّصه».</p>
+    </div>
+  </main>
+
+  <footer class="composer">
+    <label class="ro" title="وضع الخطة: قراءة فقط، ممنوع الكتابة أو تشغيل أوامر">
+      <input type="checkbox" id="readOnly" />
+      <span>وضع الخطة (قراءة فقط)</span>
+    </label>
+    <textarea id="input" rows="1" placeholder="اكتب طلبك هنا… (Enter يبعت، Shift+Enter سطر جديد)"></textarea>
+    <button id="sendBtn" class="btn primary">إرسال</button>
+    <button id="stopBtn" class="btn danger hidden">إيقاف</button>
+  </footer>
+
+  <div class="drawer hidden" id="settingsDrawer">
+    <div class="drawer-card">
+      <div class="drawer-head">
+        <h3>الإعدادات</h3>
+        <button class="btn ghost" id="closeSettings">✕</button>
+      </div>
+
+      <div class="presets" id="presets"></div>
+
+      <label class="field">
+        <span>Base URL</span>
+        <input id="baseUrl" type="text" dir="ltr" placeholder="https://generativelanguage.googleapis.com/v1beta/openai/" />
+      </label>
+      <label class="field">
+        <span>API Key</span>
+        <input id="apiKey" type="password" dir="ltr" placeholder="لسه محطتش مفتاح" autocomplete="off" />
+        <small id="keyState" class="muted"></small>
+      </label>
+      <label class="field">
+        <span>Model</span>
+        <input id="model" type="text" dir="ltr" placeholder="gemini-2.5-flash" />
+      </label>
+      <label class="field">
+        <span>سقف الـ turns</span>
+        <input id="maxTurns" type="number" min="1" max="200" dir="ltr" />
+      </label>
+      <label class="field">
+        <span>مجلد العمل</span>
+        <div class="row">
+          <input id="workspaceInput" type="text" dir="ltr" readonly />
+          <button class="btn" id="pickWorkspace">اختار…</button>
+        </div>
+        <small class="muted">كل الأدوات مقفولة على المجلد ده. أي مسار بره بيرجع مرفوض.</small>
+      </label>
+
+      <div class="drawer-foot">
+        <button class="btn primary" id="saveSettings">حفظ</button>
+        <span id="saveHint" class="muted"></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal hidden" id="approvalModal">
+    <div class="modal-card">
+      <h3 id="approvalTitle">موافقة مطلوبة</h3>
+      <p id="approvalSub" class="muted"></p>
+      <pre id="approvalBody" class="code"></pre>
+      <div class="modal-actions">
+        <button class="btn primary" id="approveBtn">✔ موافقة</button>
+        <button class="btn danger" id="rejectBtn">✕ رفض</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+  <script src="renderer.js"></script>
+</body>
+</html>

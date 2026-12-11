@@ -1,0 +1,9 @@
+{
+  "name": "mueen-agent",
+  "productName": "Mueen",
+  "version": "1.0.0",
+  "description": "Mueen - local AI agent for Windows (Arabic UI)",
+  "main": "src/main.js",
+  "author": "Mueen",
+  "license": "MIT"
+}

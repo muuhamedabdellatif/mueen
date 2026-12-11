@@ -1,0 +1,17 @@
+{
+  "name": "mueen-agent",
+  "productName": "Mueen",
+  "version": "1.0.0",
+  "description": "Local Windows AI agent with Arabic UI",
+  "main": "src/main.js",
+  "author": "Mueen",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "test": "node test/run-tests.js"
+  },
+  "devDependencies": {
+    "electron": "31.7.7",
+    "electron-packager": "17.1.2"
+  }
+}

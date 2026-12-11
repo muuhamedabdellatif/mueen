@@ -1,0 +1,32 @@
+# Node
+node_modules/
+npm-debug.log*
+
+# Build output
+dist/
+out/
+build/
+
+# Runtime data / secrets (never commit)
+settings.json
+*.settings.json
+.env
+.env.*
+.vault/
+sessions/
+artifacts/
+snapshots/
+*.events.jsonl
+*.jsonl
+
+# Temp / OS
+*.log
+*.tmp
+*.zip
+Thumbs.db
+.DS_Store
+.vscode/
+.idea/
+coverage/
+test-results/
+screens/
